@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  Калькулятор семейного бюджета.
+  Тема: data-theme="dark" на <html> или без атрибута для светлой (см. assets/js/theme.js).
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор доходов и расходов для семейного бюджета.">
+  <title>Калькулятор — семейный бюджет</title>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/calculator.css">
+</head>
+<body class="page-calculator with-theme-toggle">
+
+  <div class="container">
+    <nav class="calc-nav" aria-label="Навигация по сайту">
+      <a href="index.html">← На главную</a>
+    </nav>
+    <h1>Калькулятор семейного бюджета</h1>
+
+    <!-- ДОХОДЫ -->
+    <div class="section">
+      <h2>Доходы</h2>
+      <div id="income-list"></div>
+      <button type="button" onclick="addIncome()">+ Добавить доход</button>
+    </div>
+
+    <!-- РАСХОДЫ -->
+    <div class="section">
+      <h2>Расходы</h2>
+      <div id="expense-list"></div>
+      <button type="button" onclick="addExpense()">+ Добавить расход</button>
+    </div>
+
+    <!-- ИТОГ -->
+    <div class="section">
+      <button type="button" onclick="calculate()">Рассчитать</button>
+      <p class="result">Общий доход: <span id="total-income">0</span> ₽</p>
+      <p class="result">Общие расходы: <span id="total-expense">0</span> ₽</p>
+      <p class="result">Баланс: <span id="balance">0</span> ₽</p>
+    </div>
+  </div>
+
+  <button type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Включить тёмную тему"
+          title="Сменить тему">
+    <span class="theme-toggle__icon" id="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <script src="assets/js/theme.js"></script>
+  <script>
+  function addIncome() {
+    const div = document.createElement('div');
+    div.innerHTML =
+      '<input type="text" placeholder="Источник дохода">' +
+      '<input type="number" placeholder="Сумма">';
+    document.getElementById('income-list').appendChild(div);
+  }
+
+  function addExpense() {
+    const div = document.createElement('div');
+    div.innerHTML =
+      '<input type="text" placeholder="Категория расхода">' +
+      '<input type="number" placeholder="Сумма">';
+    document.getElementById('expense-list').appendChild(div);
+  }
+
+  function calculate() {
+    let totalIncome = 0;
+    let totalExpense = 0;
+    document.querySelectorAll('#income-list input[type="number"]').forEach(function (input) {
+      totalIncome += Number(input.value) || 0;
+    });
+    document.querySelectorAll('#expense-list input[type="number"]').forEach(function (input) {
+      totalExpense += Number(input.value) || 0;
+    });
+    const balance = totalIncome - totalExpense;
+    document.getElementById('total-income').textContent = totalIncome;
+    document.getElementById('total-expense').textContent = totalExpense;
+    document.getElementById('balance').textContent = balance;
+  }
+
+  addIncome();
+  addExpense();
+  </script>
+</body>
+</html>
