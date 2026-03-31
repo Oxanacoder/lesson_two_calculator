@@ -16,6 +16,15 @@
     <div class="site-header__inner">
       <a class="site-logo" href="index.html">Семейный бюджет</a>
       <nav class="site-nav" aria-label="Основная навигация">
+        <!-- Дублирует плавающую кнопку: тот же скрипт theme.js, синхронизация — см. скрипт внизу страницы -->
+        <button type="button"
+                class="btn btn--ghost theme-header-toggle"
+                id="theme-toggle-header"
+                aria-label="Включить тёмную тему"
+                title="Сменить тему">
+          <span class="theme-header-toggle__icon" id="theme-toggle-header-icon" aria-hidden="true">🌙</span>
+          <span class="theme-header-toggle__text">Тема</span>
+        </button>
         <a class="btn btn--ghost" href="calculator.html">Калькулятор</a>
       </nav>
     </div>
@@ -82,5 +91,34 @@
   </button>
 
   <script src="assets/js/theme.js"></script>
+  <!-- Синхронизация кнопки в шапке с темой и с плавающей кнопкой (один общий переключатель через #theme-toggle) -->
+  <script>
+  (function () {
+    var headerBtn = document.getElementById('theme-toggle-header');
+    var headerIcon = document.getElementById('theme-toggle-header-icon');
+    var mainToggle = document.getElementById('theme-toggle');
+    if (!headerBtn || !mainToggle) return;
+
+    function syncHeaderFromTheme() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (headerIcon) {
+        headerIcon.textContent = dark ? '☀️' : '🌙';
+      }
+      headerBtn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+      headerBtn.setAttribute('title', dark ? 'Светлая тема' : 'Тёмная тема');
+    }
+
+    headerBtn.addEventListener('click', function () {
+      mainToggle.click();
+    });
+
+    syncHeaderFromTheme();
+    new MutationObserver(syncHeaderFromTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  })();
+  </script>
 </body>
 </html>
+
